@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grafana for Intellect Design Arena — FinTech Platform Observability</title>
+<style>
+:root{--pr:#F46800;--prl:#FFF4EB;--ac:#3B7CDD;--acl:#EBF2FC;--gn:#1A7F4B;--gnl:#E8F5EE;--pu:#8B5CF6;--pul:#F3EFFF;--tl:#0D9488;--tll:#ECFDF5;--st:#475569;--stl:#F1F5F9;--am:#D97706;--aml:#FFFBEB;--rd:#DC2626;--rdl:#FEF2F2;--g50:#F9FAFB;--g100:#F3F4F6;--g200:#E5E7EB;--g500:#6B7280;--g700:#374151;--g900:#111827;--w:#FFF;--sh:0 1px 2px rgba(0,0,0,.05);--shm:0 4px 6px -1px rgba(0,0,0,.07),0 2px 4px -2px rgba(0,0,0,.05);--r:12px;--rs:8px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;background:var(--g50);color:var(--g900);line-height:1.6;-webkit-font-smoothing:antialiased}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e293b 40%,#0f3460 100%);color:#fff;padding:52px 36px 44px;text-align:center}
+.hero .logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px}
+.hero .logo svg{width:32px;height:32px}
+.hero .logo span{font-size:1.1rem;font-weight:700;letter-spacing:-.01em}
+.hero h1{font-size:2rem;font-weight:800;letter-spacing:-.03em;margin-bottom:10px}
+.hero .sub{font-size:1rem;opacity:.88;max-width:680px;margin:0 auto 20px;line-height:1.7}
+.hero .br{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.hero .b{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:4px 13px;font-size:.74rem;font-weight:600}
+.toc{background:var(--w);border-bottom:1px solid var(--g200);padding:12px 36px;position:sticky;top:0;z-index:100;box-shadow:var(--sh)}
+.toc-in{max-width:960px;margin:0 auto;display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.toc a{color:var(--g700);text-decoration:none;font-size:.74rem;font-weight:600;padding:5px 12px;border-radius:18px;transition:all .2s;white-space:nowrap}
+.toc a:hover{background:var(--stl);color:var(--st)}
+.con{max-width:960px;margin:0 auto;padding:32px 20px 70px}
+.sh{margin:42px 0 14px;display:flex;align-items:center;gap:12px}
+.sh:first-child{margin-top:0}
+.sn{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;flex-shrink:0;color:#fff}
+.sh h2{font-size:1.3rem;font-weight:800;color:var(--g900);letter-spacing:-.02em}
+.sd{color:var(--g500);font-size:.86rem;margin-bottom:18px;max-width:800px}
+.c{background:var(--w);border:1px solid var(--g200);border-radius:var(--r);padding:22px;margin-bottom:14px;box-shadow:var(--sh);transition:box-shadow .2s}
+.c:hover{box-shadow:var(--shm)}
+.c h3{font-size:.95rem;font-weight:700;margin-bottom:7px;color:var(--g900)}
+.c p,.c li{color:var(--g700);font-size:.86rem;line-height:1.7}
+.c ul,.c ol{padding-left:18px}.c li{margin-bottom:5px}
+.tag{display:inline-block;font-size:.66rem;font-weight:700;padding:2px 8px;border-radius:10px;text-transform:uppercase;letter-spacing:.03em;margin-right:4px;margin-bottom:4px}
+.ref{background:var(--g50);border:1px solid var(--g200);border-radius:var(--rs);padding:12px 16px;margin-top:12px;font-size:.83rem;color:var(--g700)}
+.ref strong{color:var(--g900)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.gi{background:var(--w);border:1px solid var(--g200);border-radius:var(--rs);padding:16px}
+.gi h4{font-size:.85rem;font-weight:700;margin-bottom:4px;color:var(--g900)}
+.gi p{font-size:.82rem;color:var(--g700);line-height:1.6}
+.highlight{background:linear-gradient(135deg,var(--prl) 0%,#FFF 100%);border:1px solid #FFD9B8;border-radius:var(--r);padding:22px;margin:20px 0}
+.highlight h3{color:var(--pr);font-size:1rem;font-weight:800;margin-bottom:8px}
+.highlight p{color:var(--g700);font-size:.86rem;line-height:1.7}
+.ct{width:100%;border-collapse:separate;border-spacing:0;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);border:1px solid var(--g200)}
+.ct th{background:var(--g100);font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--g500);padding:10px 14px;text-align:left}
+.ct td{padding:10px 14px;font-size:.84rem;color:var(--g700);background:var(--w);border-top:1px solid var(--g100);vertical-align:top}
+.ct tr:hover td{background:var(--g50)}
+.dv{border:none;border-top:2px dashed var(--g200);margin:42px 0 8px}
+.ft{text-align:center;padding:24px;color:var(--g500);font-size:.74rem;border-top:1px solid var(--g200);margin-top:40px}
+.ft a{color:var(--ac);text-decoration:none}
+.stat-row{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0}
+.stat{flex:1;min-width:140px;background:var(--w);border:1px solid var(--g200);border-radius:var(--rs);padding:14px 16px;text-align:center}
+.stat .num{font-size:1.4rem;font-weight:800;color:var(--pr);letter-spacing:-.02em}
+.stat .lbl{font-size:.72rem;color:var(--g500);font-weight:600;text-transform:uppercase;letter-spacing:.03em;margin-top:2px}
+@media(max-width:700px){.hero h1{font-size:1.4rem}.grid2{grid-template-columns:1fr}.stat-row{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+<div class="logo">
+<svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="6" fill="#F46800"/><path d="M16 6c-5.5 0-10 4.5-10 10s4.5 10 10 10 10-4.5 10-10S21.5 6 16 6zm0 17c-3.9 0-7-3.1-7-7s3.1-7 7-7 7 3.1 7 7-3.1 7-7 7z" fill="#fff"/><circle cx="16" cy="16" r="3" fill="#fff"/></svg>
+<span>Grafana Labs</span>
+</div>
+<h1>Grafana for Financial Technology Platforms</h1>
+<p class="sub">How Grafana helps enterprise FinTech platforms deliver reliable, compliant, and high-performance banking software — with unified observability across microservices, APIs, Kubernetes, and AI workloads.</p>
+<div class="br">
+<span class="b">Prepared for Intellect Design Arena</span>
+<span class="b">In partnership with ESS</span>
+<span class="b">June 2026</span>
+</div>
+</div>
+
+<nav class="toc">
+<div class="toc-in">
+<a href="#what">What is Grafana</a>
+<a href="#why-fintech">Why FinTech Needs This</a>
+<a href="#usecases">Use Cases</a>
+<a href="#consolidation">Tool Consolidation</a>
+<a href="#why">Why Grafana</a>
+</div>
+</nav>
+
+<div class="con">
+
+<!-- WHAT IS GRAFANA -->
+<div id="what" class="sh"><div class="sn" style="background:var(--pr)">G</div><h2>What is Grafana?</h2></div>
+
+<div class="c">
+<p>Grafana is the world's most widely adopted open-source observability and visualisation platform. It connects to <strong>150+ data sources</strong> — from Kubernetes clusters and cloud infrastructure to databases, message queues, and application performance data — and presents everything in a single, unified dashboard layer.</p>
+<p style="margin-top:10px;">For FinTech platform companies like Intellect Design Arena, Grafana provides <strong>end-to-end visibility</strong> across every layer of your stack: from the microservices powering banking transactions to the Kubernetes clusters running them, and the APIs connecting them to hundreds of financial institutions worldwide.</p>
+<p style="margin-top:10px;">Grafana is used by organisations including <strong>J.P. Morgan Chase, Bloomberg, Goldman Sachs, Erste Group Banking, PayPal,</strong> and <strong>Uni Cards</strong>, with over <strong>20 million users</strong> globally. It is the <strong>most adopted observability platform</strong> among Indian engineering teams across SaaS, FinTech, and enterprise software.</p>
+</div>
+
+<div class="stat-row">
+<div class="stat"><div class="num">20M+</div><div class="lbl">Global Users</div></div>
+<div class="stat"><div class="num">150+</div><div class="lbl">Data Source Plugins</div></div>
+<div class="stat"><div class="num">5,000+</div><div class="lbl">Enterprise Customers</div></div>
+<div class="stat"><div class="num">SOC 2</div><div class="lbl">Type II Certified</div></div>
+</div>
+
+<div class="grid2">
+<div class="gi" style="border-top:3px solid var(--pr)">
+<h4>🔌 Connect Everything</h4>
+<p>PostgreSQL, MongoDB, Oracle, Kafka, Redis, Elasticsearch for your data tier. Kubernetes, Docker, Nginx for infrastructure. AWS, Azure, GCP for cloud. Prometheus, OpenTelemetry for instrumentation. Query data where it lives — no migration required.</p>
+</div>
+<div class="gi" style="border-top:3px solid var(--ac)">
+<h4>📊 Metrics, Logs & Traces</h4>
+<p>Three pillars of observability in one platform. <strong>Metrics</strong> (Mimir) for system health and KPIs. <strong>Logs</strong> (Loki) for audit trails and debugging. <strong>Traces</strong> (Tempo) for request-level visibility across distributed microservices. Correlated in a single view.</p>
+</div>
+<div class="gi" style="border-top:3px solid var(--gn)">
+<h4>🔒 Built for Regulated Industries</h4>
+<p>SOC 2 Type II certified. Full audit logging. RBAC with granular folder and dashboard-level permissions. Data residency on <strong>AWS Mumbai</strong> for India. Encryption at rest and in transit. Designed for banking compliance requirements.</p>
+</div>
+<div class="gi" style="border-top:3px solid var(--pu)">
+<h4>🌐 Open Source & Open Standards</h4>
+<p>Grafana OSS is free forever (AGPLv3). Instrumentation uses <strong>OpenTelemetry</strong> — the open standard backed by CNCF. No vendor lock-in. Dashboards are portable JSON. Your investment is fully portable.</p>
+</div>
+</div>
+
+
+<!-- WHY FINTECH NEEDS THIS -->
+<hr class="dv">
+<div id="why-fintech" class="sh"><div class="sn" style="background:var(--ac)">🏦</div><h2>Why FinTech Platforms Need Unified Observability</h2></div>
+
+<div class="c" style="border-left:4px solid var(--ac)">
+<h3>The FinTech Platform Challenge</h3>
+<p>Enterprise financial software platforms like eMACH.ai operate at a unique intersection of complexity:</p>
+<ul style="margin-top:10px;">
+<li><strong>Multi-tenant SaaS</strong> — hundreds of banks and financial institutions depend on your platform's uptime. A single degradation affects regulated customers across multiple countries.</li>
+<li><strong>Microservices at scale</strong> — thousands of independently deployable services and 2,000+ open APIs. When a transaction fails, the root cause could be in any one of dozens of services.</li>
+<li><strong>Multi-cloud, multi-region</strong> — deployments spanning AWS, Azure, and on-premises infrastructure across 60+ countries with different regulatory requirements.</li>
+<li><strong>AI workloads emerging</strong> — new AI platforms (like Purple Fabric) introduce GPU utilisation, model inference latency, and AI governance monitoring requirements that traditional tools were not designed for.</li>
+<li><strong>Compliance is non-negotiable</strong> — ISO 42001, SOC 2, RBI guidelines, and OEM audit requirements demand full audit trails and data residency controls.</li>
+</ul>
+<p style="margin-top:10px;">Without unified observability, your engineering teams are forced to switch between multiple tools to diagnose a single incident — increasing Mean Time to Resolution (MTTR) and creating blind spots between infrastructure layers.</p>
+</div>
+
+
+<!-- USE CASES -->
+<hr class="dv">
+<div id="usecases" class="sh"><div class="sn" style="background:var(--gn)">📋</div><h2>Use Cases for FinTech Platforms</h2></div>
+<p class="sd">Six use cases relevant to enterprise financial technology platform companies, ranked by typical impact and alignment with cloud-native, microservices-based architectures.</p>
+
+<!-- UC1 -->
+<div class="c" style="border-left:4px solid var(--am)">
+<h3>1. Unified Observability Across Microservices & APIs</h3>
+<p style="margin-bottom:10px;"><span class="tag" style="background:var(--aml);color:var(--am)">Highest Impact</span> <span class="tag" style="background:var(--gnl);color:var(--gn)">Core Platform</span></p>
+
+<p><strong>The Challenge:</strong> A composable banking platform built on microservices generates massive telemetry. When a payment API call from a bank customer experiences latency, the root cause could be in any service in the chain — the API gateway, a downstream microservice, a database query, or a Kafka message queue. Without correlated metrics, logs, and traces, diagnosing takes hours instead of minutes.</p>
+
+<p style="margin-top:10px;"><strong>How Grafana Addresses It:</strong></p>
+<ul>
+<li><strong>Distributed tracing</strong> (Tempo) follows a single API request across every microservice it touches — from ingress to database and back — with latency breakdown per hop</li>
+<li><strong>Metrics</strong> (Mimir) track API response times (p50, p95, p99), error rates, throughput, and SLA compliance across all 2,000+ APIs</li>
+<li><strong>Logs</strong> (Loki) capture structured audit and debug logs with full-text search, correlated to the exact trace and metric that triggered an alert</li>
+<li>Click from a <strong>metric spike → trace → log line</strong> in a single workflow — no tool-switching</li>
+<li>Build SLA dashboards per banking customer showing uptime, response time, and error budgets</li>
+</ul>
+
+<div class="ref">
+<strong>Reference:</strong> A leading digital banking platform serving hundreds of U.S. financial institutions adopted Grafana Cloud and reduced MTTR by up to ~60% using Grafana Assistant and correlated observability. Their Director of Service Operations noted that Grafana Assistant "responds like an engineer" — helping newer team members troubleshoot complex microservices issues independently.
+</div>
+</div>
+
+<!-- UC2 -->
+<div class="c" style="border-left:4px solid var(--pu)">
+<h3>2. Kubernetes Monitoring at Scale</h3>
+<p style="margin-bottom:10px;"><span class="tag" style="background:var(--pul);color:var(--pu)">Infrastructure</span> <span class="tag" style="background:var(--prl);color:var(--pr)">Cost Optimisation</span></p>
+
+<p><strong>The Challenge:</strong> Cloud-native FinTech platforms run hundreds of microservices on Kubernetes clusters across multiple regions. Without deep K8s visibility, teams struggle with pod scheduling issues, resource over-provisioning (wasting cloud spend), under-provisioning (causing outages during peak banking hours), and node-level failures that cascade silently.</p>
+
+<p style="margin-top:10px;"><strong>How Grafana Addresses It:</strong></p>
+<ul>
+<li><strong>Grafana Kubernetes Monitoring</strong> provides out-of-the-box visibility: cluster health, node utilisation, pod status, container resource usage, and persistent volume health</li>
+<li>Pre-built dashboards for common K8s patterns — no configuration required to get started</li>
+<li>Track resource requests vs. actual usage to identify over-provisioned workloads and <strong>reduce cloud costs</strong></li>
+<li>Correlate K8s infrastructure metrics with application-level metrics and traces — see when a pod restart caused an API error spike</li>
+<li>Multi-cluster visibility across regions in a single pane of glass</li>
+</ul>
+
+<div class="ref">
+<strong>Reference:</strong> PayIt, a payments platform running multiplying microservices on Kubernetes, adopted Grafana and Prometheus for cloud-native observability. Their team was able to correlate issues across multiple services in one hour on a single call — versus several hours and multiple war rooms with previous tooling.
+</div>
+</div>
+
+<!-- UC3 -->
+<div class="c" style="border-left:4px solid var(--rd)">
+<h3>3. Tool Consolidation — Replace Fragmented Monitoring</h3>
+<p style="margin-bottom:10px;"><span class="tag" style="background:var(--rdl);color:var(--rd)">Cost Savings</span> <span class="tag" style="background:var(--stl);color:var(--st)">Operational Efficiency</span></p>
+
+<p><strong>The Challenge:</strong> Enterprise engineering teams often accumulate multiple monitoring tools over time — legacy infrastructure monitoring (e.g., Zabbix) for servers and network, APM tools (e.g., New Relic) for application performance, and separate log aggregation tools. This creates tool sprawl: multiple licenses, multiple UIs, no correlation between them, and a fragmented view during incidents.</p>
+
+<p style="margin-top:10px;"><strong>How Grafana Addresses It:</strong></p>
+<ul>
+<li>Grafana Cloud replaces separate tools for <strong>infrastructure monitoring, APM, log management, and alerting</strong> with a single unified platform</li>
+<li><strong>Usage-based pricing</strong> (pay only for telemetry ingested) vs. per-host or per-seat licensing — typically 30-50% lower total cost for large environments</li>
+<li><strong>Adaptive Metrics</strong> automatically identifies and removes unused metrics, reducing ingest costs by an additional 30-40%</li>
+<li>One platform, one login, one alert system, one on-call rotation — reduced cognitive overhead for engineering teams</li>
+<li>Migration can be phased: start by adding Grafana as a visualisation layer on top of existing tools, then progressively migrate data sources</li>
+</ul>
+
+<div class="ref">
+<strong>Reference:</strong> A leading financial infrastructure company migrated from Datadog, Sumo Logic, and Sentry to Grafana Cloud. Their Senior Staff Platform Engineer noted: "One of the things we were trying to do as an organization was to get everybody working the same way and on the same tooling — what makes sense long-term and cost-wise." The migration helped them gain control over costs and streamline troubleshooting.
+</div>
+</div>
+
+<!-- UC4 -->
+<div class="c" style="border-left:4px solid var(--tl)">
+<h3>4. AI & Machine Learning Workload Monitoring</h3>
+<p style="margin-bottom:10px;"><span class="tag" style="background:var(--tll);color:var(--tl)">Emerging</span> <span class="tag" style="background:var(--pul);color:var(--pu)">AI/ML</span></p>
+
+<p><strong>The Challenge:</strong> Enterprise AI platforms introduce entirely new monitoring requirements that traditional APM tools were not built for: LLM inference latency, token throughput, model accuracy drift, GPU utilisation, AI governance audit trails, and the cost of AI compute. As AI becomes central to financial decision-making, observability of AI workloads becomes a compliance and operational necessity.</p>
+
+<p style="margin-top:10px;"><strong>How Grafana Addresses It:</strong></p>
+<ul>
+<li>Monitor <strong>GPU utilisation, memory, and compute costs</strong> alongside application metrics — all in the same dashboard</li>
+<li>Track <strong>LLM inference latency</strong> (p50/p95/p99), token throughput, and error rates per model endpoint</li>
+<li>Build <strong>AI governance dashboards</strong> showing model versions deployed, decision audit trails, and accuracy metrics — supporting ISO 42001 compliance</li>
+<li>Custom dashboards for AI pipeline stages: data ingestion → feature engineering → model inference → response delivery</li>
+<li>Alert on model performance degradation before it impacts banking customers</li>
+</ul>
+
+<div class="ref">
+<strong>Relevance:</strong> As Purple Fabric scales as an independent business unit, having observability built in from day one ensures engineering teams can monitor AI workloads with the same rigour as core banking services — without deploying yet another monitoring tool.
+</div>
+</div>
+
+<!-- UC5 -->
+<div class="c" style="border-left:4px solid var(--ac)">
+<h3>5. Multi-Tenant SLA Monitoring & Customer-Facing Dashboards</h3>
+<p style="margin-bottom:10px;"><span class="tag" style="background:var(--acl);color:var(--ac)">Revenue Enablement</span> <span class="tag" style="background:var(--gnl);color:var(--gn)">Customer Trust</span></p>
+
+<p><strong>The Challenge:</strong> When serving 500+ financial institutions, each customer expects uptime guarantees and SLA reporting. Generating per-customer availability reports manually is unsustainable. Some banking customers may also want real-time visibility into the health of their specific tenancy — turning monitoring from a cost centre into a value-add.</p>
+
+<p style="margin-top:10px;"><strong>How Grafana Addresses It:</strong></p>
+<ul>
+<li>Build <strong>per-tenant SLA dashboards</strong> showing uptime, response time, error rates, and throughput — filtered by customer</li>
+<li><strong>Automated SLA reporting</strong> — scheduled PDF/CSV reports delivered to banking customers on a daily, weekly, or monthly cadence</li>
+<li>Grafana's <strong>External Access</strong> option allows you to embed dashboards or provide read-only access to your banking customers — a differentiated value-add to your platform</li>
+<li>Role-Based Access Control ensures each customer sees only their own data</li>
+</ul>
+
+<div class="ref">
+<strong>Reference:</strong> Erste Digital (Erste Group Banking) unified observability across 250+ Grafana instances into a single Grafana Cloud environment, democratising access to observability data across organisational boundaries — enabling teams and stakeholders to build dashboards, alerts, and shared views.
+</div>
+</div>
+
+<!-- UC6 -->
+<div class="c" style="border-left:4px solid var(--gn)">
+<h3>6. Compliance, Audit Logging & Incident Response</h3>
+<p style="margin-bottom:10px;"><span class="tag" style="background:var(--gnl);color:var(--gn)">Compliance</span> <span class="tag" style="background:var(--aml);color:var(--am)">Regulated</span></p>
+
+<p><strong>The Challenge:</strong> Financial software companies face continuous compliance requirements — ISO 42001 for AI governance, SOC 2, RBI guidelines, and banking customer audits. Every incident requires a complete audit trail: who was alerted, when, what actions were taken, and what data was accessed.</p>
+
+<p style="margin-top:10px;"><strong>How Grafana Addresses It:</strong></p>
+<ul>
+<li><strong>Complete audit logging</strong> — every dashboard view, query, alert, and configuration change is logged with user identity and timestamp</li>
+<li><strong>Loki</strong> stores structured logs with configurable retention — meeting regulatory log retention requirements</li>
+<li><strong>Incident Response</strong> (IRM) module provides structured incident workflows: declare → investigate → resolve → post-mortem, with a full audit trail</li>
+<li>Integration with PagerDuty, Opsgenie, Slack, and Microsoft Teams for on-call alerting</li>
+<li><strong>Data residency on AWS Mumbai</strong> — data stays in India for RBI and local regulatory compliance</li>
+</ul>
+
+<div class="ref">
+<strong>Reference:</strong> Erste Digital adopted Grafana Cloud specifically because they needed a platform that met strict compliance and security requirements in a highly regulated banking environment. They deployed a centralised internal telemetry gateway to securely collect and route telemetry within their regulated infrastructure.
+</div>
+</div>
+
+
+<!-- TOOL CONSOLIDATION -->
+<hr class="dv">
+<div id="consolidation" class="sh"><div class="sn" style="background:var(--rd)">⚡</div><h2>The Consolidation Opportunity</h2></div>
+<p class="sd">Replacing fragmented monitoring tools with a unified Grafana platform reduces cost, complexity, and mean time to resolution.</p>
+
+<table class="ct">
+<thead><tr><th style="width:22%">Current Tool</th><th style="width:28%">What It Does</th><th style="width:28%">Grafana Replacement</th><th>Benefit</th></tr></thead>
+<tbody>
+<tr><td><strong>Zabbix</strong></td><td>Legacy infrastructure monitoring — servers, network, basic alerting</td><td>Grafana Cloud Metrics (Mimir) + Kubernetes Monitoring + Alerting</td><td>Cloud-native, auto-discovery, no agent sprawl</td></tr>
+<tr><td><strong>New Relic</strong></td><td>APM — application performance, distributed tracing, error tracking</td><td>Grafana Cloud Traces (Tempo) + Metrics (Mimir) + Logs (Loki)</td><td>Usage-based pricing vs. per-host; open standards (OpenTelemetry); no vendor lock-in</td></tr>
+<tr><td><strong>Separate log tools</strong></td><td>Log aggregation, search, alerting</td><td>Grafana Loki</td><td>Logs correlated with metrics and traces in one view; cost-efficient indexing</td></tr>
+<tr><td><strong>Custom dashboards</strong></td><td>Internal reporting, KPI visualisation</td><td>Grafana Dashboards</td><td>150+ data source plugins; reusable templates; alerting built in</td></tr>
+</tbody>
+</table>
+
+<div class="highlight" style="margin-top:20px;">
+<h3>💰 Cost Impact: Adaptive Metrics</h3>
+<p>Large FinTech platforms generate enormous volumes of metrics — many of which are never queried. Grafana's <strong>Adaptive Metrics</strong> feature automatically identifies unused metrics and reduces cardinality, typically cutting ingest costs by <strong>30-40%</strong>. Uni Cards (Indian FinTech) reported that Adaptive Metrics was a key factor in optimising their observability costs after migrating from self-hosted OSS to Grafana Cloud.</p>
+</div>
+
+
+<!-- WHY GRAFANA -->
+<hr class="dv">
+<div id="why" class="sh"><div class="sn" style="background:var(--ac)">✓</div><h2>Why Grafana</h2></div>
+
+<table class="ct">
+<thead><tr><th style="width:30%">Capability</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td><strong>Open Source</strong></td><td>Grafana OSS is free forever under AGPLv3. Your team can evaluate it at zero cost, with no procurement cycle. The same dashboards work on OSS, Cloud, and Enterprise.</td></tr>
+<tr><td><strong>OpenTelemetry Native</strong></td><td>Full support for OpenTelemetry — the CNCF open standard for instrumentation. Instrument once, send data anywhere. No proprietary agents or SDKs required. Future-proof your instrumentation investment.</td></tr>
+<tr><td><strong>Metrics, Logs, Traces — Unified</strong></td><td>The only platform that natively correlates all three pillars of observability in a single UI. Click from a metric anomaly → to the trace that caused it → to the log line that explains it.</td></tr>
+<tr><td><strong>Kubernetes-Native</strong></td><td>Purpose-built Kubernetes Monitoring with out-of-the-box dashboards, Helm chart deployment, and deep integration with Prometheus, kube-state-metrics, and container runtimes.</td></tr>
+<tr><td><strong>Usage-Based Pricing</strong></td><td>No per-host, per-seat, or per-container fees. You pay only for the telemetry you ingest. As your platform scales — more microservices, more K8s pods, more API endpoints — monitoring cost scales linearly with actual usage, not infrastructure count.</td></tr>
+<tr><td><strong>Adaptive Telemetry</strong></td><td>Automatically reduces unused metric volume by 30-40%. Critical for high-cardinality FinTech environments generating millions of time series.</td></tr>
+<tr><td><strong>Data Residency — AWS Mumbai</strong></td><td>Grafana Cloud runs on <strong>AWS Mumbai (ap-south-1)</strong> for India data residency. Data stays in India. Compliant with RBI data localisation guidelines.</td></tr>
+<tr><td><strong>SOC 2 Type II Certified</strong></td><td>Enterprise-grade security: SOC 2 Type II, encryption at rest (AES-256) and in transit (TLS 1.2+), PrivateLink (included at no extra cost), SSO/SAML, and comprehensive audit logging.</td></tr>
+<tr><td><strong>Grafana Assistant (AI)</strong></td><td>AI-powered troubleshooting built into Grafana Cloud. Ask questions in natural language — "Why did API latency spike at 14:32?" — and Assistant analyses metrics, logs, and traces to suggest root causes. Reduces dependency on senior engineers for initial triage.</td></tr>
+<tr><td><strong>No Vendor Lock-In</strong></td><td>Dashboards are portable JSON. Instrumentation is OpenTelemetry. Data backends are open-source (Mimir, Loki, Tempo). Your entire observability stack is portable and not locked to a single vendor.</td></tr>
+</tbody>
+</table>
+
+</div>
+
+<div class="ft">
+Prepared by Grafana Labs in partnership with ESS · June 2026<br>
+Learn more: <a href="https://grafana.com" target="_blank">grafana.com</a> · <a href="https://grafana.com/docs/" target="_blank">Documentation</a> · <a href="https://grafana.com/grafana/dashboards/" target="_blank">Dashboard Library</a> · <a href="https://grafana.com/success/" target="_blank">Customer Stories</a>
+</div>
+
+<script>
+document.querySelectorAll('.toc a').forEach(l=>{l.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(l.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
+</script>
+</body>
+</html>
